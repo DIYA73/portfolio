@@ -2,783 +2,282 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diya — MCP Engineer</title>
-<meta name="description" content="Full-stack TypeScript engineer. MCP monitoring tools. Open to remote roles.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diya Taib Ismahil</title>
+<meta name="claude:search" content="Black space-themed portfolio website of a self-taught full-stack and AI engineer. A turning 3D Neptune is joined by thin lines to moving space pictures, followed by star dust, a spiral galaxy, a tree made of stars, a ringed planet, northern lights and a ball of light that visitors can drag anywhere. Lists projects, merged open source pull requests, experience, a readable CV and contact links.">
+<meta name="description" content="Diya Taib Ismahil, full-stack and AI engineer in Sulaymaniyah, Kurdistan. Projects, open source work and CV.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#04060F;--ink:#F0F2FF;--mut:#6B739B;--line:#1A1F3A;--ac:#5B7FFF;--ac2:#A78BFA;--ok:#3DD6A0;--wip:#F2B253;--pan:#080D20}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(4,6,15,.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
-.brand{font-weight:800;font-size:1.1rem;letter-spacing:-.02em;background:linear-gradient(120deg,#fff 30%,var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.navlinks{display:flex;gap:1.5rem}
-.navlinks a{color:var(--mut);font-size:.95rem;transition:color .2s}
-.navlinks a:hover{color:var(--ink)}
-/* HERO */
-#hero{position:relative;height:100svh;min-height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 1.5rem;max-width:900px}
-.tag{display:inline-block;border:1px solid rgba(91,127,255,.4);color:var(--ac);font:500 .8rem "IBM Plex Mono",monospace;padding:.3rem .9rem;border-radius:999px;margin-bottom:1.5rem;letter-spacing:.06em;animation:fadein .8s .2s both}
-h1{font-size:clamp(3rem,9vw,7rem);line-height:.9;letter-spacing:-.045em;font-weight:800;margin-bottom:1.5rem;animation:fadein .8s .4s both}
-h1 .gr{background:linear-gradient(135deg,var(--ac) 0%,var(--ac2) 50%,var(--ok) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.lede{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--mut);max-width:54ch;margin:0 auto 2.5rem;animation:fadein .8s .6s both}
-.ctas{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;animation:fadein .8s .8s both}
-.btn{padding:.75rem 1.6rem;border-radius:8px;font-weight:600;font-size:.95rem;transition:all .2s;border:1.5px solid transparent;cursor:pointer}
-.btn.p{background:var(--ac);color:#fff}
-.btn.p:hover{filter:brightness(1.15);transform:translateY(-2px)}
-.btn.s{border-color:var(--line);color:var(--mut)}
-.btn.s:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-2px)}
-@keyframes fadein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--mut);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
-/* TICKER */
-.ticker-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0;background:var(--pan);position:relative}
-.ticker-wrap::before,.ticker-wrap::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
-.ticker-wrap::before{left:0;background:linear-gradient(to right,var(--pan),transparent)}
-.ticker-wrap::after{right:0;background:linear-gradient(to left,var(--pan),transparent)}
-.ticker{display:flex;gap:2.5rem;white-space:nowrap;animation:tick 35s linear infinite}
-.tick-item{font:500 .83rem "IBM Plex Mono",monospace;color:var(--mut);flex:none}
-.tick-item strong{color:var(--ac2)}
-@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-/* SECTIONS */
-section{padding:5.5rem 0}
-.w{max-width:1140px;margin:0 auto;padding:0 1.75rem}
-.sec-label{font:500 .78rem "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--ac);margin-bottom:.75rem;text-transform:uppercase}
-h2{font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.035em;font-weight:800;margin-bottom:.6rem;line-height:1}
-.sub{color:var(--mut);max-width:46ch;line-height:1.55;margin-bottom:2.5rem}
-/* STATS */
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.stat{background:var(--bg);padding:2rem 1.5rem;text-align:center;transition:background .25s}
-.stat:hover{background:var(--pan)}
-.stat-num{font:800 3.5rem/1 "Bricolage Grotesque";letter-spacing:-.04em;background:linear-gradient(120deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat small{display:block;color:var(--mut);font-size:.85rem;margin-top:.4rem}
-/* NN SECTION — full bleed */
-#nn-section{background:var(--pan);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;overflow:hidden}
-.nn-inner{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
-#nn-canvas-wrap{position:relative;background:#050A1C}
-canvas#nn-canvas{width:100%;height:100%;display:block}
-.nn-info{padding:3.5rem;display:flex;flex-direction:column;justify-content:center}
-.nn-info h3{font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-.035em;font-weight:800;margin-bottom:.75rem;line-height:1}
-.nn-info p{color:var(--mut);line-height:1.6;margin-bottom:1.25rem;max-width:38ch}
-.token-stream{font:500 .82rem "IBM Plex Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;color:var(--ok);line-height:1.9;height:130px;overflow:hidden;position:relative}
-.token-stream::after{content:"";position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(transparent,var(--bg))}
-.cursor{display:inline-block;width:2px;height:.9em;background:var(--ok);animation:blink .7s step-end infinite;vertical-align:text-bottom;margin-left:1px}
-@keyframes blink{50%{opacity:0}}
-/* CALC SECTION */
-#calc-section{overflow:hidden}
-.calc-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.calc-right{position:relative}
-#calc-canvas-wrap{height:400px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#050A1C;position:relative}
-canvas#calc-canvas{width:100%;height:100%;display:block}
-.calc-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
-.calc-btn{padding:.45rem 1.1rem;border-radius:6px;border:1px solid var(--line);color:var(--mut);font:500 .85rem "IBM Plex Mono",monospace;cursor:pointer;background:transparent;transition:all .2s}
-.calc-btn:hover,.calc-btn.active{border-color:var(--ac);color:var(--ac);background:rgba(91,127,255,.1)}
-.eq-display{margin-top:1.25rem;font:500 .95rem "IBM Plex Mono",monospace;color:var(--ac2);padding:.75rem 1rem;border:1px solid rgba(167,139,250,.2);border-radius:8px;background:rgba(167,139,250,.04);min-height:2.8rem;transition:opacity .3s}
-/* PROJECTS */
-#work{background:var(--pan);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.terminal{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#040814}
-.term-bar{background:#0A1228;padding:.65rem 1rem;display:flex;align-items:center;gap:.45rem;border-bottom:1px solid var(--line)}
-.dr,.dy,.dg{width:.65rem;height:.65rem;border-radius:50%}
-.dr{background:#FF5F57}.dy{background:#FEBC2E}.dg{background:#28C840}
-.term-title{font:500 .8rem "IBM Plex Mono",monospace;color:var(--mut);margin-left:.5rem}
-.term-body{display:grid;grid-template-columns:230px 1fr;min-height:440px}
-#proj-list{border-right:1px solid var(--line);padding:.5rem;overflow-y:auto}
-.proj-btn{all:unset;box-sizing:border-box;display:flex;gap:.6rem;align-items:center;width:100%;padding:.55rem .75rem;border-radius:8px;cursor:pointer;font:500 .82rem "IBM Plex Mono",monospace;color:var(--mut);transition:all .15s}
-.proj-btn:hover{background:rgba(255,255,255,.04);color:var(--ink)}
-.proj-btn[aria-pressed=true]{background:rgba(91,127,255,.15);color:var(--ac)}
-.pdot{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);flex:none}
-.pdot.wip{background:var(--wip)}
-#proj-detail{padding:2rem 2.25rem}
-.rpc{font:400 .8rem "IBM Plex Mono",monospace;color:var(--mut);margin-bottom:1rem}
-#proj-detail h3{font-size:2.1rem;letter-spacing:-.035em;font-weight:800;margin-bottom:.3rem;line-height:1.1}
-.pstat{font:600 .82rem "IBM Plex Mono",monospace;color:var(--ok);margin-bottom:1rem;display:block}
-.pstat.wip{color:var(--wip)}
-#proj-detail p{color:var(--mut);max-width:36rem;line-height:1.65;margin-bottom:1.25rem}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
-.chips li{border:1px solid var(--line);border-radius:5px;padding:.12rem .55rem;font-size:.82rem;color:var(--mut)}
-#proj-detail a.gh{font:600 .88rem "IBM Plex Mono",monospace;color:var(--ac);display:inline-flex;align-items:center;gap:.4rem;padding:.4rem 1rem;border:1px solid rgba(91,127,255,.3);border-radius:6px;transition:all .2s}
-#proj-detail a.gh:hover{background:rgba(91,127,255,.1);transform:translateY(-1px)}
-/* OSS */
-.oss-list{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.oss-item{background:var(--bg);padding:1.1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .2s}
-.oss-item:hover{background:var(--pan)}
-.oss-left a{font-weight:700;font-size:.95rem}
-.oss-left a:hover{color:var(--ac)}
-.oss-left span{display:block;color:var(--mut);font-size:.88rem;margin-top:.15rem}
-.oss-tag{font:500 .75rem "IBM Plex Mono",monospace;color:var(--ok);border:1px solid rgba(61,214,160,.3);border-radius:999px;padding:.15rem .65rem;white-space:nowrap}
-/* STACK */
-#stack{background:var(--pan);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:1.75rem}
-.stack-cell{background:var(--bg);padding:1.75rem;transition:background .2s}
-.stack-cell:hover{background:#080D22}
-.stack-cell h4{font-weight:700;font-size:.95rem;margin-bottom:.6rem}
-.stack-cell ul{list-style:none;display:flex;flex-direction:column;gap:.3rem}
-.stack-cell li{color:var(--mut);font-size:.88rem}
-/* CONTACT */
-#contact{text-align:center}
-.contact-links{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
-footer{border-top:1px solid var(--line);padding:1.75rem;text-align:center;color:var(--mut);font-size:.88rem}
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:760px){
-  .stats-row{grid-template-columns:repeat(2,1fr)}
-  .nn-inner,.calc-inner{grid-template-columns:1fr}
-  #nn-canvas-wrap{height:320px}
-  .term-body{grid-template-columns:1fr}
-  #proj-list{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.3rem}
-  .navlinks{gap:.8rem}
-}
+:root{color-scheme:dark;--ink:#fff;--soft:#a9b0bd;--line:#23262d;--block:#1b1d22;--blue:#7fa8ff;--pad:clamp(16px,4.2vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:#000}
+body{margin:0;color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.m{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;background:var(--block);text-decoration:none}
+.btn:hover{background:#30343d}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#cfdcff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="space" aria-hidden="true"></canvas>
 
-<nav>
-  <span class="brand">Diya</span>
-  <div class="navlinks">
-    <a href="#work">Work</a><a href="#oss">OSS</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-content">
-    <div class="tag">↗ 1,002 contributions · 10 projects shipped</div>
-    <h1>I build the<br><span class="gr">monitoring layer</span><br>for MCP servers.</h1>
-    <p class="lede">Full-stack TypeScript engineer from Sulaymaniyah, Kurdistan. Self-taught. PRs merged at Harvard, NVIDIA, OpenHands. Open to remote roles.</p>
-    <div class="ctas">
-      <a class="btn p" href="#work">Explore work</a>
-      <a class="btn s" href="https://github.com/DIYA73" target="_blank">GitHub ↗</a>
-    </div>
-  </div>
-  <div class="scroll-cue">scroll<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:18px var(--pad);background:rgba(0,0,0,.95)}
+.top .me{font-size:24px;letter-spacing:-.02em;text-decoration:none;margin-right:26px;padding:8px 0}
+.top .btn{min-height:44px;padding:8px 18px}
+.top .end{margin-left:auto}
+@media(max-width:860px){.top .wide{display:none}.top .me{margin-right:auto}.top .end{margin-left:0}}
+.hero{position:relative;min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 44px;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#30343e 1px,transparent 1.4px) 0 0/48px 48px;-webkit-mask-image:linear-gradient(90deg,transparent 34%,#000 46%,transparent 60%);mask-image:linear-gradient(90deg,transparent 34%,#000 46%,transparent 60%)}
+.hero h1{font-size:clamp(38px,4.5vw,68px);line-height:1.03;letter-spacing:-.035em;max-width:9.6em}
+.hero .say{margin-top:20px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--soft);max-width:27em}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cmd{margin-top:30px;color:var(--soft);text-transform:none;overflow-wrap:anywhere}
+.cmd::after{content:"";display:inline-block;width:9px;height:17px;margin-left:4px;background:#fff;vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#neptune{position:absolute;right:4.5vw;top:50%;width:min(37vw,68vh);aspect-ratio:1;transform:translateY(-52%);cursor:grab;touch-action:pan-y}
+#neptune:active{cursor:grabbing}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires line{stroke:#4a505d;stroke-width:1}#wires line.on{stroke:#fff;stroke-width:1.5}
+.pics{display:contents}
+.pic{position:absolute;display:block;text-decoration:none}
+.pic canvas{display:block;width:100%;height:auto;background:#05070c}
+.pic::before,.pic::after{content:"";position:absolute;width:6px;height:6px;background:#fff}
+.pic::before{right:-3px;top:-3px}.pic::after{left:-3px;bottom:-3px}
+.pic span{position:absolute;left:0;bottom:calc(100% + 7px);font-size:13px;white-space:nowrap}
+.pic:hover span{text-decoration:underline}
+@media(min-width:901px){.p1{left:var(--pad);top:7%;width:clamp(150px,17vw,260px)}.p2{left:43%;top:8%;width:clamp(120px,12vw,185px)}.p3{left:45.5%;top:42%;width:clamp(120px,11.5vw,175px)}.p4{left:47%;bottom:7%;width:clamp(130px,14vw,215px)}}
+@media(min-width:901px) and (max-height:760px){.p1{display:none}}
+@media(max-width:900px){.hero::before,.cmd,#wires{display:none!important}.pics{order:5;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 16px;margin-top:76px}.pic{position:relative}.pic span{font-size:12px}.hero{padding-top:min(88vw,46svh)}#neptune{top:0;right:auto;left:50%;width:min(76vw,42svh);transform:translate(-50%,2%)}}
+</style>
+<header class="top">
+<a class="me" href="#top">Diya</a>
+<a class="btn m wide" href="#work">Work</a><a class="btn m wide" href="#oss">Open source</a><a class="btn m wide" href="#experience">Experience</a>
+<a class="btn m end" href="#contact">Contact</a><button class="btn w m" type="button" data-cv>My CV</button>
+</header>
+<main id="top">
+<section class="hero" id="hero">
+<svg id="wires" aria-hidden="true"></svg>
+<div id="neptune"></div>
+<div class="pics">
+<a class="pic p1" href="https://github.com/DIYA73/Fine-tune-Studio"><canvas data-art="nebula" width="480" height="300"></canvas><span class="m">Fine-tune Studio</span></a>
+<a class="pic p2" href="https://github.com/DIYA73/agentflow"><canvas data-art="galaxy" width="480" height="300"></canvas><span class="m">AgentFlow</span></a>
+<a class="pic p3" href="https://github.com/DIYA73/llm-from-scratch-mac"><canvas data-art="aurora" width="480" height="300"></canvas><span class="m">LLM from scratch</span></a>
+<a class="pic p4" href="https://github.com/DIYA73/mcp-blackbox"><canvas data-art="meteors" width="480" height="300"></canvas><span class="m">MCP Blackbox</span></a>
+</div>
+<h1>I build AI models and the tools that watch them.</h1>
+<p class="say">I'm Diya Taib Ismahil, a self-taught full-stack and AI engineer in Sulaymaniyah, Kurdistan. Open to remote work.</p>
+<div class="go"><a class="btn w m" href="#work">See my work</a><button class="btn m" type="button" data-cv>Read my CV</button></div>
+<p class="cmd m">$ git clone github.com/DIYA73/Fine-tune-Studio</p>
 </section>
 
-<!-- TICKER -->
-<div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
-
-<!-- STATS -->
-<section>
-  <div class="w">
-    <div class="stats-row reveal">
-      <div class="stat"><div class="stat-num" data-target="1002">0</div><small>GitHub contributions</small></div>
-      <div class="stat"><div class="stat-num" data-target="10">0</div><small>Projects shipped</small></div>
-      <div class="stat"><div class="stat-num" data-target="6">0</div><small>Upstream PRs merged</small></div>
-      <div class="stat"><div class="stat-num" data-target="73">0</div><small>Repos contributed to</small></div>
-    </div>
-  </div>
+<style>
+.sec{position:relative;margin:0 var(--pad);border:solid var(--line);border-width:1px 1px 0;padding:clamp(44px,7vw,104px) clamp(18px,4.6vw,76px)}
+.sec h2{font-size:clamp(32px,4vw,56px);line-height:1.05;letter-spacing:-.03em}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,20px);max-width:32em;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:52px 24px;margin-top:52px}
+.card{display:block;text-decoration:none}
+.card canvas{display:block;width:100%;height:auto;background:#05070c;outline:1px solid var(--line)}
+.card:hover canvas{outline-color:#fff}
+.card h3{font-size:25px;letter-spacing:-.02em;margin-top:20px}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.card p{margin-top:8px;color:#c9ced8}
+.card .m{color:#8f97a6;margin-top:14px}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px;margin-top:36px}
+.view{width:100%;height:min(58vh,46vw);min-height:260px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:24px}
+#galaxy{height:min(52vw,520px)}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}#galaxy{order:-1;height:74vw}}
+.more li{border-top:1px solid var(--line);padding:18px 0 22px}
+.more a{font-size:19px;text-decoration-color:#59606e}.more a:hover{color:var(--blue)}
+.more p{font-size:15.5px;line-height:1.45;color:var(--soft);margin-top:4px}
+</style>
+<section class="sec" id="work">
+<h2>Work</h2>
+<p class="lead">Six projects I would show you first.</p>
+<div class="grid">
+<a class="card" href="https://github.com/DIYA73/Fine-tune-Studio"><canvas data-art="tune" width="480" height="300"></canvas><h3>Fine-tune Studio</h3><p>Fine-tune a small language model on company data, test it, and serve it from an API. It took a 135M model from 0 to 11 correct answers on 18 reworded questions.</p><p class="m">PyTorch, FastAPI, LoRA, DPO</p></a>
+<a class="card" href="https://github.com/DIYA73/llm-from-scratch-mac"><canvas data-art="llm" width="480" height="300"></canvas><h3>LLM from scratch</h3><p>18 lessons that build GPT-2 and Qwen3, then train Qwen3 to reason. Based on Sebastian Raschka's two books, made to fit a 16 GB MacBook.</p><p class="m">PyTorch, GRPO, distillation</p></a>
+<a class="card" href="https://github.com/DIYA73/mcp-blackbox"><canvas data-art="box" width="480" height="300"></canvas><h3>MCP Blackbox</h3><p>A flight recorder for MCP servers. It records every request and keeps everything around a failure, so you can see what went wrong.</p><p class="m">NestJS, Next.js, PostgreSQL</p></a>
+<a class="card" href="https://github.com/DIYA73/fleetwatch"><canvas data-art="fleet" width="480" height="300"></canvas><h3>FleetWatch</h3><p>Uptime monitoring for MCP servers. It checks each one every minute and shows live when one goes down, slows down or comes back.</p><p class="m">NestJS, BullMQ, Socket.IO</p></a>
+<a class="card" href="https://github.com/DIYA73/agentflow"><canvas data-art="agent" width="480" height="300"></canvas><h3>AgentFlow</h3><p>Draw an AI agent on a canvas, connect the steps, run it, and watch each step finish live. It comes with ready templates.</p><p class="m">React Flow, NestJS, WebSockets</p></a>
+<a class="card" href="https://clearwords-trilingual-guide.lovable.app"><canvas data-art="clear" width="480" height="300"></canvas><h3>ClearWords</h3><p>Explains official letters and strange messages in simple English, Arabic or Kurdish, quotes the exact line it used, and warns about scams.</p><p class="m">Live app, built with Lovable</p></a>
+</div>
 </section>
 
-<!-- NEURAL NET / LLM SECTION -->
-<section id="nn-section">
-  <div class="nn-inner">
-    <div id="nn-canvas-wrap"><canvas id="nn-canvas"></canvas></div>
-    <div class="nn-info">
-      <div class="sec-label">How LLMs work</div>
-      <h3>Forward pass,<br>visualised live.</h3>
-      <p>Each column is a layer. Watch activations fire forward, attention heads weight the signal, and the next token emerge. This is the architecture powering every tool I build.</p>
-      <div class="token-stream"><div id="token-out"></div><span class="cursor"></span></div>
-    </div>
-  </div>
+<div class="view" id="nebula"></div>
+<section class="sec" id="builds">
+<div class="head"><h2>More things I built</h2><div id="galaxy"></div></div>
+<ul class="more" id="more"></ul>
 </section>
 
-<!-- CALCULUS -->
-<section id="calc-section">
-  <div class="w">
-    <div class="calc-inner">
-      <div>
-        <div class="sec-label reveal">Mathematics</div>
-        <h2 class="reveal">Calculus,<br>visualised live.</h2>
-        <p class="sub reveal">The math that makes machine learning work — rendered as it computes.</p>
-        <div class="calc-controls reveal">
-          <button class="calc-btn active" data-fn="grad">Gradient Descent</button>
-          <button class="calc-btn" data-fn="wave">Fourier Wave</button>
-          <button class="calc-btn" data-fn="integral">Riemann Integral</button>
-          <button class="calc-btn" data-fn="backprop">Backprop</button>
-        </div>
-        <div class="eq-display reveal" id="eq-display">L(θ) = θ⁴ − 1.2θ² + 0.5 &nbsp;·&nbsp; dL/dθ = 4θ³ − 2.4θ</div>
-      </div>
-      <div class="calc-right reveal">
-        <div id="calc-canvas-wrap"><canvas id="calc-canvas"></canvas></div>
-      </div>
-    </div>
-  </div>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#uranus{aspect-ratio:1;width:100%}
+.rows{margin-top:40px}
+.rows li{border-top:1px solid var(--line);padding:20px 0}
+.rows a{font-size:21px;letter-spacing:-.01em;text-decoration-color:#59606e}.rows a:hover{color:var(--blue)}
+.rows p{color:var(--soft);margin-top:4px}
+.sub{font-size:24px;letter-spacing:-.02em;margin-top:44px}
+.open{margin-top:14px;color:var(--soft)}
+.open li{border-top:1px solid var(--line);padding:12px 0}
+.open a{color:#fff;text-decoration-color:#59606e}.open a:hover{color:var(--blue)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}#uranus{order:-1;aspect-ratio:1.25}}
+.time{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px;margin-top:40px}
+.time li{border-top:1px solid var(--line);padding:22px 0 34px}
+.time h3{font-size:23px;letter-spacing:-.02em}
+.time .m{color:#8f97a6;margin:6px 0 10px}
+.time p{color:#c9ced8}
+.view.tall{height:min(76vh,56vw);min-height:320px}
+#contact{padding-top:0;text-align:center;overflow:clip}
+#orb{width:min(100%,680px);aspect-ratio:1;margin:0 auto}
+#tree{height:min(112vh,1000px)}
+@media(max-width:900px){#tree{height:118vw}}
+#contact .lead{margin-inline:auto}
+.tip{color:#8f97a6;font-size:13px;margin-bottom:34px}
+.tip button{font-size:13px;background:none;border:0;padding:12px 4px;text-decoration:underline;text-underline-offset:4px}
+main h1,main h2,main h3,main p,main li{text-shadow:0 0 10px #000,0 0 3px #000}
+.big{display:inline-block;font-size:clamp(20px,3.6vw,46px);letter-spacing:-.03em;margin-top:26px;overflow-wrap:anywhere;text-decoration-thickness:1px}
+.big:hover{color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+#pause{position:fixed;z-index:4;right:14px;bottom:14px;min-height:44px;padding:6px 16px}
+</style>
+<div class="view" id="tree"></div>
+<section class="sec" id="oss">
+<div class="two">
+<div>
+<h2>Open source</h2>
+<p class="lead">Four of my pull requests are merged into other people's projects.</p>
+<ul class="rows">
+<li><a href="https://github.com/NVIDIA/Model-Optimizer/pull/2469">NVIDIA Model Optimizer</a><p>Made it clear which pruning guide is the official one. The fix was also added to the 0.47 release.</p></li>
+<li><a href="https://github.com/harvard-edge/cs249r_book/pull/1962">Harvard cs249r book</a><p>Added a recent papers section to StaffML, the book's study app.</p></li>
+<li><a href="https://github.com/InsForge/InsForge/pull/1296">InsForge</a><p>Table columns can be dragged into a new order, and the order stays.</p></li>
+<li><a href="https://github.com/open-legal-products/mike/pull/466">Mike, legal AI</a><p>Quotes that run over a page break are checked in the right order.</p></li>
+</ul>
+</div>
+<div id="uranus"></div>
+</div>
+<h3 class="sub">Open pull requests</h3>
+<ul class="open">
+<li><a href="https://github.com/rasbt/reasoning-from-scratch/pull/291">reasoning-from-scratch</a>: train the distillation chapter on a 16 GB Mac</li>
+<li><a href="https://github.com/rasbt/LLMs-from-scratch/pull/1165">LLMs-from-scratch</a>: keep newlines in the simple tokenizer</li>
+<li><a href="https://github.com/PrimeIntellect-ai/renderers/pull/172">Prime Intellect renderers</a>: support for Mistral 3 chat templates</li>
+<li><a href="https://github.com/livekit/agents/pull/6172">LiveKit Agents</a>: a missing item id on voice transcripts</li>
+<li><a href="https://github.com/presenton/presenton/pull/649">Presenton</a>: automatic clean-up of old data</li>
+</ul>
 </section>
 
-<!-- PROJECTS -->
-<section id="work">
-  <div class="w">
-    <div class="sec-label reveal">tools/list</div>
-    <h2 class="reveal">Projects</h2>
-    <p class="sub reveal">An MCP server responds to tools/list with what it can do. Pick one.</p>
-    <div class="terminal reveal">
-      <div class="term-bar"><span class="dr"></span><span class="dy"></span><span class="dg"></span><span class="term-title">diya@mcp ~ $ tools/list</span></div>
-      <div class="term-body">
-        <div id="proj-list"></div>
-        <article id="proj-detail" aria-live="polite"></article>
-      </div>
-    </div>
-  </div>
+<div class="view tall" id="aurora"></div>
+<section class="sec" id="experience">
+<h2>Experience</h2>
+<ul class="time">
+<li><h3>Neergz, founding team</h3><p class="m">Now</p><p>We are building AI for fashion design. I work on the plan, the market research, the pitch and the code setup.</p></li>
+<li><h3>Drawsha, freelance developer</h3><p class="m">Since April 2026</p><p>Features for <a href="https://drawsha.krd">drawsha.krd</a>, a donation platform in Kurdistan. I added Google sign-in, cloud storage, profile editing and sharing, and fixed volunteer forms that were not being saved.</p></li>
+<li><h3>Freelance engineer and designer</h3><p class="m">Since May 2024</p><p>Brand identities and responsive websites for clients, plus the open source projects on this page.</p></li>
+<li><h3>Diploma in Computer Science</h3><p class="m">2020 to 2024</p><p>Zanist Non-Governmental Institute, Sulaymaniyah.</p></li>
+</ul>
+<h3 class="sub" style="margin-top:10px">Tools I use</h3>
+<p class="lead">Python, PyTorch, FastAPI, TypeScript, NestJS, Next.js, React, PostgreSQL, Redis, BullMQ, WebSockets, Laravel, Docker, GitHub Actions, Figma.</p>
+<div class="go"><button class="btn w m" type="button" data-cv>Read my CV</button></div>
 </section>
 
-<!-- OSS -->
-<section id="oss">
-  <div class="w">
-    <div class="sec-label reveal">Open source</div>
-    <h2 class="reveal">Merged upstream.</h2>
-    <p class="sub reveal">Pull requests accepted by maintainers.</p>
-    <div class="oss-list reveal">
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/InsForge" target="_blank">InsForge</a><span>Persistent column reordering for DataGrid via custom React hook</span></div><span class="oss-tag">merged</span></div>
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/harvard-edge/cs249r_book/pull/1962" target="_blank">harvard-edge / cs249r_book</a><span>Recent-papers section for the StaffML app</span></div><span class="oss-tag">merged</span></div>
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/NVIDIA/Model-Optimizer/pull/2469" target="_blank">NVIDIA / Model-Optimizer</a><span>Clarified canonical pruning docs — cherry-picked into release</span></div><span class="oss-tag">merged</span></div>
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/danielkaijzer/Human-Operator" target="_blank">danielkaijzer / Human-Operator</a><span>Safety bounds-checking on /execute + full pytest suite + CI workflow</span></div><span class="oss-tag">merged</span></div>
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/OpenHands/OpenHands" target="_blank">OpenHands / OpenHands</a><span>Fixed conversation-list error state</span></div><span class="oss-tag">merged</span></div>
-      <div class="oss-item"><div class="oss-left"><a href="https://github.com/open-legal-products/mike/pull/466" target="_blank">open-legal-products / mike</a><span>Fixed citation order for page-break segments</span></div><span class="oss-tag">merged</span></div>
-    </div>
-    <p style="color:var(--mut);font-size:.88rem;margin-top:1.1rem">Plus livekit/agents, presenton, ruflo, taskforcesh/bullmq and more — <a href="https://github.com/DIYA73" style="color:var(--ac)">full list on GitHub ↗</a></p>
-  </div>
+<section class="sec" id="contact">
+<div id="orb"></div>
+<p class="m tip">Drag the light anywhere. <button type="button" class="m" id="home">Bring it back</button></p>
+<h2>Let's work together</h2>
+<p class="lead">Write to me about a remote role, freelance work, or a project that needs AI models or MCP tools.</p>
+<a class="big" href="mailto:diyaismahil7@gmail.com">diyaismahil7@gmail.com</a>
+<div class="links"><a class="btn m" href="https://github.com/DIYA73">GitHub</a><a class="btn m" href="https://www.linkedin.com/in/diya-taib-ismahil-86b00329a/">LinkedIn</a><a class="btn m" href="https://dev.to/diya730">Dev.to</a><a class="btn m" href="https://x.com/Diya_555696">X</a></div>
 </section>
+</main>
+<button class="btn m" id="pause" type="button">Pause</button>
 
-<!-- PRODUCTION -->
-<section style="background:var(--pan);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="w">
-    <div class="sec-label reveal">Freelance</div>
-    <h2 class="reveal">Production work.</h2>
-    <p class="sub reveal">Built in a company's private codebase.</p>
-    <div class="terminal reveal" style="max-width:700px">
-      <div class="term-bar"><span class="dr"></span><span class="dy"></span><span class="dg"></span><span class="term-title">drawsha.krd — private · 479 commits</span></div>
-      <div style="padding:1.75rem 2rem">
-        <p style="font:400 .82rem 'IBM Plex Mono',monospace;color:var(--mut);margin-bottom:1rem">// Kurdistan's first donation platform — Laravel + Livewire</p>
-        <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem">
-          <li style="color:var(--mut)"><span style="color:var(--ok)">✓</span> Google &amp; Facebook OAuth sign-in</li>
-          <li style="color:var(--mut)"><span style="color:var(--ok)">✓</span> Volunteer submission flow with DB persistence</li>
-          <li style="color:var(--mut)"><span style="color:var(--ok)">✓</span> Profile editing with photo upload</li>
-          <li style="color:var(--mut)"><span style="color:var(--ok)">✓</span> Share + finalize donation flow</li>
-          <li style="color:var(--mut)"><span style="color:var(--ok)">✓</span> CI workflow and env scaffolding</li>
-        </ul>
-        <ul class="chips"><li>PHP</li><li>Laravel</li><li>Livewire</li><li>Tailwind CSS</li><li>OAuth 2.0</li></ul>
-        <a class="gh" href="https://drawsha.krd" target="_blank">View live product ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<section id="stack">
-  <div class="w">
-    <div class="sec-label reveal">Technology</div>
-    <h2 class="reveal">Stack</h2>
-    <div class="stack-grid reveal">
-      <div class="stack-cell"><h4>Backend</h4><ul><li>TypeScript</li><li>NestJS</li><li>TypeORM</li><li>WebSockets / Socket.IO</li></ul></div>
-      <div class="stack-cell"><h4>Frontend</h4><ul><li>Next.js</li><li>React</li><li>React Flow</li><li>Tailwind CSS</li></ul></div>
-      <div class="stack-cell"><h4>Data &amp; queues</h4><ul><li>PostgreSQL</li><li>Redis</li><li>BullMQ</li></ul></div>
-      <div class="stack-cell"><h4>Shipping</h4><ul><li>Docker</li><li>GitHub Actions</li><li>Vercel</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="w">
-    <div class="sec-label reveal">Available now</div>
-    <h2 class="reveal">Let's build something.</h2>
-    <p class="sub reveal" style="margin:0 auto">Remote backend or full-stack role, freelance project, or MCP tooling collaboration.</p>
-    <div class="contact-links reveal">
-      <a class="btn p" href="https://www.linkedin.com/in/diya-taib-ismahil-86b00329a/" target="_blank">LinkedIn</a>
-      <a class="btn s" href="https://github.com/DIYA73" target="_blank">GitHub</a>
-      <a class="btn s" href="https://x.com/Diya_555696" target="_blank">X / Twitter</a>
-      <a class="btn s" href="https://dev.to/diya730" target="_blank">Dev.to</a>
-    </div>
-  </div>
-</section>
-
-<footer>© 2026 Diya — Sulaymaniyah, Kurdistan</footer>
-
+<style>
+dialog{width:min(100% - 24px,820px);max-height:92vh;border:0;padding:0;background:#fff;color:#0b0d12;color-scheme:light}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.bar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #d9dde5}
+.bar .btn{min-height:44px;background:#e9ecf2;color:#000}.bar .btn.k{background:#000;color:#fff}
+.cv{padding:clamp(20px,5vw,48px);font-size:16px;line-height:1.5}
+.cv h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em}
+.cv h3{font-size:17px;font-weight:500;margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid #000}
+.cv h4{margin:12px 0 2px;font-size:16px;font-weight:500}
+.cv b{font-weight:500}
+.cv ul{list-style:disc;padding-left:20px}.cv li{margin:3px 0}
+.cv a{color:#1648c9}
+</style>
+<dialog id="cv" aria-labelledby="cvname">
+<div class="bar"><a class="btn k m" id="pdf" href="Diya_Taib_Ismahil_CV.pdf" download>Download PDF</a><button class="btn m" type="button" id="closecv">Close</button></div>
+<div class="cv">
+<h2 id="cvname">Diya Taib Ismahil</h2>
+<p>Full-Stack and AI Engineer in Sulaymaniyah, Kurdistan Region of Iraq. Open to remote work.</p>
+<p><a href="mailto:diyaismahil7@gmail.com">diyaismahil7@gmail.com</a>, <a href="https://github.com/DIYA73">GitHub</a>, <a href="https://www.linkedin.com/in/diya-taib-ismahil-86b00329a/">LinkedIn</a>, <a href="https://dev.to/diya730">Dev.to</a></p>
+<h3>Summary</h3>
+<p>Self-taught engineer with a Computer Science diploma and a design background. I train and test language models in PyTorch, and build the TypeScript backends and dashboards around them. My code is merged into projects from NVIDIA, Harvard, InsForge and Mike.</p>
+<h3>Skills</h3>
+<p><b>AI:</b> Python, PyTorch, FastAPI, LoRA, DPO, GRPO, retrieval (RAG), model evaluation</p>
+<p><b>Backend:</b> TypeScript, NestJS, Node.js, Laravel, PostgreSQL, Redis, BullMQ, WebSockets</p>
+<p><b>Frontend and tools:</b> Next.js, React, Tailwind CSS, Docker, GitHub Actions, Git, Figma</p>
+<h3>Projects</h3>
+<ul><li><b>Fine-tune Studio</b> (PyTorch, FastAPI): trains, tests and serves small language models on company data. LoRA took a 135M model from 0 to 11 correct answers on 18 reworded questions. Its search found the right passage in the top 3 for 17 of 18.</li>
+<li><b>LLM from scratch</b> (PyTorch): GPT-2 and Qwen3 built over 18 lessons, then trained to reason with GRPO and distillation, all on a 16 GB Mac.</li>
+<li><b>MCP Blackbox</b> (NestJS, Next.js): records every request to an MCP server and keeps the failures. 53 passing tests, with fixes reviewed and merged from an outside contributor.</li>
+<li><b>AgentFlow</b> (React Flow, NestJS): build an AI agent by drawing it, and watch each step run live.</li>
+<li><b>FleetWatch</b> (NestJS, BullMQ): live uptime monitoring for MCP servers, checked every minute.</li>
+<li><b>ClearWords</b> (live app, built with Lovable): explains official letters in English, Arabic and Kurdish, with quotes and scam warnings.</li></ul>
+<h3>Experience</h3>
+<h4>Freelance Full-Stack Engineer and Designer, May 2024 to now</h4>
+<ul><li>Drawsha (drawsha.krd), since April 2026: added Google sign-in, cloud storage (AWS/R2) and profile editing to a Laravel donation platform, and fixed volunteer forms that were not being saved.</li><li>Designed brand identities and built responsive websites for clients.</li></ul>
+<h4>Neergz, Founding Team, now</h4>
+<ul><li>Building an AI fashion design platform with a team of six. Wrote the business plan, market research and pitch decks.</li></ul>
+<h4>Open Source Contributor, 2026</h4>
+<ul><li>4 merged pull requests: NVIDIA Model Optimizer (#2469), Harvard cs249r book (#1962), InsForge (#1296) and Mike (#466).</li><li>Open pull requests in LiveKit Agents, Prime Intellect renderers and Sebastian Raschka's LLMs-from-scratch.</li><li>I write about what I learn on Dev.to, including how to fit DPO training into 16 GB of memory.</li></ul>
+<h3>Education and certificates</h3>
+<p>Diploma in Computer Science, Zanist Non-Governmental Institute, Sep 2020 to Apr 2024</p>
+<p>Adobe Graphic Design, Certified Professional, 2024</p>
+<p>Adobe Graphic Designer Professional Certificate, Coursera, 2025</p>
+<p>Applied Science and Engineering Summer Program, American University of Iraq, Sulaimani, 2025</p>
+<p>Data Analysis Bootcamp, Udemy, 2025</p>
+<h3>Languages</h3>
+<p>Kurdish (Sorani), native. English, intermediate.</p>
+</div>
+</dialog>
 <script>
-// ═══════════════════════════════════════════════════
-// HERO — Nebula + neural spark canvas
-// ═══════════════════════════════════════════════════
-(function(){
-  var c=document.getElementById('hero-canvas');
-  var ctx=c.getContext('2d');
-  var W,H,particles=[],lines=[],mouse={x:-9999,y:-9999},t=0;
-  function rnd(a,b){return a+Math.random()*(b-a);}
-  function resize(){
-    W=c.width=c.offsetWidth; H=c.height=c.offsetHeight;
-    particles=[];
-    for(var i=0;i<180;i++){
-      particles.push({x:rnd(0,W),y:rnd(0,H),vx:rnd(-.18,.18),vy:rnd(-.18,.18),
-        r:rnd(.8,2.8),a:rnd(.25,.8),
-        col:Math.random()<.5?[91,127,255]:[167,139,250]});
-    }
-  }
-  window.addEventListener('resize',resize);
-  document.getElementById('hero-canvas').parentElement.addEventListener('mousemove',function(e){
-    mouse.x=e.clientX; mouse.y=e.clientY;
-  });
-  resize();
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    t+=.008;
-    // deep glow blobs
-    [{x:.3,y:.4,c:'rgba(91,127,255,'},{x:.7,y:.6,c:'rgba(167,139,250,'}].forEach(function(b){
-      var g=ctx.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,W*.35);
-      g.addColorStop(0,b.c+'.07)'); g.addColorStop(1,'transparent');
-      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-    });
-    // connections
-    for(var i=0;i<particles.length;i++){
-      for(var j=i+1;j<particles.length;j++){
-        var dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
-        var d=Math.sqrt(dx*dx+dy*dy);
-        if(d<110){
-          ctx.beginPath();
-          ctx.strokeStyle='rgba(91,127,255,'+(0.12*(1-d/110))+')';
-          ctx.lineWidth=.5;
-          ctx.moveTo(particles[i].x,particles[i].y);
-          ctx.lineTo(particles[j].x,particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-    // particles
-    particles.forEach(function(p){
-      var mx=p.x-mouse.x, my=p.y-mouse.y;
-      var md=Math.sqrt(mx*mx+my*my);
-      if(md<120){p.vx+=mx/md*.12; p.vy+=my/md*.12;}
-      p.vx*=.97; p.vy*=.97;
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
-      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle='rgba('+p.col[0]+','+p.col[1]+','+p.col[2]+','+p.a+')';
-      ctx.fill();
-    });
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
-
-// ═══════════════════════════════════════════════════
-// TICKER
-// ═══════════════════════════════════════════════════
-(function(){
-  var items=['<strong>∇L(θ)</strong> = −η·∇L','<strong>softmax(x)</strong> = eˣᵢ/Σeˣⱼ','<strong>Attention</strong> = softmax(QKᵀ/√d)·V','<strong>ReLU(x)</strong> = max(0,x)','<strong>∂L/∂w</strong> = 2(ŷ−y)·x','<strong>KL(P‖Q)</strong> = Σ P·log(P/Q)','<strong>d/dx[eˣ]</strong> = eˣ','<strong>∫₀¹ x²dx</strong> = 1/3','<strong>σ(x)</strong> = 1/(1+e⁻ˣ)','<strong>LayerNorm</strong> = (x−μ)/σ·γ+β','<strong>F(ω)</strong> = ∫f(t)e⁻²πiωt dt','<strong>P(A|B)</strong> = P(B|A)·P(A)/P(B)','<strong>MSE</strong> = (1/n)Σ(yᵢ−ŷᵢ)²','<strong>GELU(x)</strong> = x·Φ(x)','<strong>d/dx[sin x]</strong> = cos x','<strong>Chain rule</strong>: (f∘g)′ = f′(g)·g′'];
-  var t=document.getElementById('ticker');
-  t.innerHTML=items.concat(items).map(function(s){return'<span class="tick-item">'+s+'</span>'}).join('');
-})();
-
-// ═══════════════════════════════════════════════════
-// COUNTER ANIMATION
-// ═══════════════════════════════════════════════════
-function animateCounter(el,target){
-  var start=0,dur=1600,begin=null;
-  function step(ts){
-    if(!begin)begin=ts;
-    var p=Math.min((ts-begin)/dur,1);
-    var ease=1-Math.pow(1-p,3);
-    el.textContent=Math.round(ease*target)+(target>=10?'+':'');
-    if(p<1)requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
+{
+const G='https://github.com/DIYA73/';
+const more=[
+['ContextPulse','contextpulse','Shows how full an AI agent\'s memory is and warns before it overflows.'],
+['PR Blast Radius','PR-Blast-Radius-','Flags pull requests that touch more code than they should.'],
+['Swarm Trace Viewer','swarm-trace-viewer','Finds where a large group of AI agents started to fail.'],
+['MCP Schema Watch','mcp-schema-watch','Alerts you when an MCP tool changes in a breaking way.'],
+['SkillCheck','skillcheck','Checks SKILL.md files for mistakes before you publish them.'],
+['NestJS Skills','nestjs-skills','8 ready skills that teach Claude Code to write NestJS.'],
+['MCP Hub','mcp-hub','A self-hosted registry and proxy for MCP servers.'],
+['PgDoctor','PgDoctor','Finds slow Postgres queries and suggests indexes.'],
+['Prompt Vault','prompt-vault','Version control and A/B tests for prompts.'],
+['CodeWatch','codewatch','Reviews every pull request with AI and comments on it.'],
+['WebhookForge','webhookforge','Catches webhooks, replays them and shows the traffic.'],
+['TaskPilot','taskpilot','A live dashboard for BullMQ job queues.'],
+['PulseQueue','PulseQueue','A workflow engine that survives crashes and retries.'],
+['EdgeShield','EdgeShield','A firewall and bot detector on Cloudflare Workers.'],
+['MockMate','mockmate-api','Practice job interviews by voice with an AI coach.'],
+['ClinicCore','ClinicCore','A desktop app for hospital records, in C#.'],
+['CoreStack','corestack-saas','A SaaS starter with Stripe payments and AI built in.'],
+['Flux Ops','flux-ops','Live monitoring and incident alerts for microservices.']];
+document.getElementById('more').innerHTML=more.map(m=>`<li><a href="${G+m[1]}">${m[0]}</a><p>${m[2]}</p></li>`).join('');
+const cv=document.getElementById('cv');
+document.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>cv.showModal()));
+document.getElementById('closecv').addEventListener('click',()=>cv.close());
+cv.addEventListener('click',e=>{if(e.target===cv)cv.close()});
 }
-
-// ═══════════════════════════════════════════════════
-// NEURAL NET FORWARD PASS
-// ═══════════════════════════════════════════════════
-(function(){
-  var c=document.getElementById('nn-canvas');
-  var ctx=c.getContext('2d');
-  var W,H,t=0,pulses=[];
-  var LAYERS=[3,6,8,8,6,4,1]; // layer sizes
-  var nodes=[], layerX=[];
-  function resize(){
-    W=c.width=c.offsetWidth; H=c.height=c.offsetHeight;
-    buildNet();
-  }
-  function buildNet(){
-    nodes=[]; layerX=[];
-    var pad=60, usableW=W-pad*2, usableH=H-60;
-    LAYERS.forEach(function(n,li){
-      var x=pad+li*(usableW/(LAYERS.length-1));
-      layerX.push(x);
-      var layerNodes=[];
-      for(var ni=0;ni<n;ni++){
-        var y=(H/2)+(ni-(n-1)/2)*(Math.min(usableH/(n+1),52));
-        layerNodes.push({x:x,y:y,a:0,phase:Math.random()*Math.PI*2});
-      }
-      nodes.push(layerNodes);
-    });
-  }
-  var wrap=document.getElementById('nn-canvas-wrap');
-  new ResizeObserver(resize).observe(wrap);
-  resize();
-
-  function spawnPulse(li,ni,ti,tn){
-    pulses.push({li:li,ni:ni,ti:ti,tn:tn,p:0,speed:.025+Math.random()*.015,w:Math.random()*.8+.2});
-  }
-  var spawnT=0;
-  function maybeSpawn(){
-    spawnT++;
-    if(spawnT%8!==0)return;
-    var li=Math.floor(Math.random()*(LAYERS.length-1));
-    var ni=Math.floor(Math.random()*LAYERS[li]);
-    var tn=Math.floor(Math.random()*LAYERS[li+1]);
-    spawnPulse(li,ni,li+1,tn);
-  }
-
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    t+=.018;
-    // draw edges (faint)
-    ctx.lineWidth=.5;
-    for(var li=0;li<nodes.length-1;li++){
-      nodes[li].forEach(function(n){
-        nodes[li+1].forEach(function(m){
-          ctx.beginPath();
-          ctx.strokeStyle='rgba(91,127,255,.06)';
-          ctx.moveTo(n.x,n.y); ctx.lineTo(m.x,m.y);
-          ctx.stroke();
-        });
-      });
-    }
-    // draw pulses along edges
-    pulses.forEach(function(pu){
-      pu.p+=pu.speed;
-      var src=nodes[pu.li][pu.ni], dst=nodes[pu.ti][pu.tn];
-      if(!src||!dst){pu.p=1.1;return;}
-      var px=src.x+(dst.x-src.x)*pu.p;
-      var py=src.y+(dst.y-src.y)*pu.p;
-      var intensity=Math.sin(pu.p*Math.PI)*pu.w;
-      // glow
-      var g=ctx.createRadialGradient(px,py,0,px,py,10);
-      g.addColorStop(0,'rgba(91,127,255,'+(intensity*.9)+')');
-      g.addColorStop(1,'transparent');
-      ctx.beginPath(); ctx.arc(px,py,10,0,Math.PI*2);
-      ctx.fillStyle=g; ctx.fill();
-      ctx.beginPath(); ctx.arc(px,py,2.5,0,Math.PI*2);
-      ctx.fillStyle='rgba(167,139,250,'+intensity+')'; ctx.fill();
-      // activate destination
-      if(pu.p>=1&&dst){dst.a=Math.min(1,dst.a+intensity*.6);}
-    });
-    pulses=pulses.filter(function(pu){return pu.p<1.05;});
-    maybeSpawn();
-    // draw nodes
-    nodes.forEach(function(layer,li){
-      layer.forEach(function(n,ni){
-        n.a*=.92;
-        var pulse=.85+.15*Math.sin(t+n.phase);
-        var r=7*pulse+n.a*5;
-        // glow
-        var brightness=.15+n.a*.7;
-        var gr=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*3);
-        var col=li===0?'91,127,255':li===LAYERS.length-1?'61,214,160':'167,139,250';
-        gr.addColorStop(0,'rgba('+col+','+(brightness*.7)+')');
-        gr.addColorStop(1,'transparent');
-        ctx.beginPath(); ctx.arc(n.x,n.y,r*3,0,Math.PI*2);
-        ctx.fillStyle=gr; ctx.fill();
-        // core
-        ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
-        ctx.fillStyle='rgba('+col+','+(0.5+n.a*.5)+')'; ctx.fill();
-        // ring
-        ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
-        ctx.strokeStyle='rgba('+col+','+(0.3+n.a*.5)+')';
-        ctx.lineWidth=1; ctx.stroke();
-      });
-    });
-    // layer labels
-    var labels=['Input','Embed','Attn','FFN','Attn','Proj','Out'];
-    ctx.font='10px "IBM Plex Mono",monospace'; ctx.textAlign='center'; ctx.fillStyle='rgba(107,115,155,.6)';
-    layerX.forEach(function(x,i){ctx.fillText(labels[i]||'',x,H-12);});
-    requestAnimationFrame(frame);
-  }
-  frame();
-
-  // typewriter
-  var phrases=[
-    'tokens → embeddings → attention\n→ residual stream → logits\n→ next token predicted ✓',
-    'Q·Kᵀ/√d_k → softmax → weights\napplied to V → context vector\n→ passed to FFN layer ✓',
-    'loss = cross_entropy(logits, y)\n∇θ L → AdamW optimizer\nθ := θ − lr · ∇θ L ✓',
-    'layer_norm(x + attention(x))\nlayer_norm(x + ffn(x))\nresidual connections protect gradients ✓',
-  ];
-  var pi=0,ci=0,tout=document.getElementById('token-out');
-  function typeNext(){
-    var ph=phrases[pi];
-    if(ci<ph.length){tout.textContent+=ph[ci];ci++;setTimeout(typeNext,32+Math.random()*35);}
-    else{setTimeout(function(){tout.textContent='';ci=0;pi=(pi+1)%phrases.length;typeNext();},2400);}
-  }
-  typeNext();
-})();
-
-// ═══════════════════════════════════════════════════
-// CALCULUS CANVAS
-// ═══════════════════════════════════════════════════
-(function(){
-  var c=document.getElementById('calc-canvas');
-  var ctx=c.getContext('2d');
-  var W,H,t=0,fn='grad';
-  var gx=0.85,gv=0,trail=[];
-  var fPhase=0;
-  var iPhase=0;
-  var bpT=0;
-  var eqs={
-    grad:'L(θ) = θ⁴ − 1.2θ² + 0.5 &nbsp;·&nbsp; dL/dθ = 4θ³ − 2.4θ',
-    wave:'f(x) = sin(x) + ½sin(2x) + ⅓sin(3x) + ¼sin(4x) + …',
-    integral:'∫₀¹ f(x)dx ≈ Σ f(xᵢ)·Δx &nbsp;·&nbsp; Riemann sum, n → ∞',
-    backprop:'∂L/∂w = ∂L/∂a · ∂a/∂z · ∂z/∂w &nbsp;·&nbsp; chain rule'
-  };
-  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
-  var wrap=document.getElementById('calc-canvas-wrap');
-  new ResizeObserver(resize).observe(wrap); resize();
-
-  function L(x){return x*x*(x*x-1.2)+0.5;}
-  function dL(x){return 4*x*x*x-2.4*x;}
-
-  function drawGrad(){
-    ctx.clearRect(0,0,W,H);
-    var mx=W/2,my=H*.7,sc=W*.38,yscale=H*.38;
-    // grid
-    ctx.strokeStyle='rgba(255,255,255,.05)'; ctx.lineWidth=1;
-    for(var gv2=-2;gv2<=2;gv2+=.5){
-      var gpy=my-L(gv2)*yscale*.5;
-      ctx.beginPath();ctx.moveTo(0,gpy);ctx.lineTo(W,gpy);ctx.stroke();
-    }
-    // axes
-    ctx.strokeStyle='rgba(255,255,255,.12)'; ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.moveTo(mx-sc-20,my);ctx.lineTo(mx+sc+20,my);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(mx,30);ctx.lineTo(mx,H-20);ctx.stroke();
-    // curve with gradient fill
-    ctx.beginPath();
-    for(var px=0;px<=W;px++){
-      var xv=(px-mx)/sc;
-      var py=my-L(xv)*yscale*.5;
-      if(px===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-    }
-    var g=ctx.createLinearGradient(0,0,W,0);
-    g.addColorStop(0,'#5B7FFF');g.addColorStop(1,'#A78BFA');
-    ctx.strokeStyle=g;ctx.lineWidth=2.8;ctx.stroke();
-    // gradient descent
-    gv=gv*.86-dL(gx)*.055; gx+=gv;
-    if(gx>1.4){gx=0.85;gv=0;trail=[];}if(gx<-1.4){gx=-0.85;gv=0;trail=[];}
-    var bx=mx+gx*sc, by=my-L(gx)*yscale*.5;
-    trail.push({x:bx,y:by});
-    if(trail.length>80)trail.shift();
-    // trail
-    if(trail.length>1){
-      ctx.beginPath();ctx.moveTo(trail[0].x,trail[0].y);
-      trail.forEach(function(p){ctx.lineTo(p.x,p.y);});
-      ctx.strokeStyle='rgba(61,214,160,.5)';ctx.lineWidth=1.5;ctx.stroke();
-    }
-    // glow + ball
-    var bg=ctx.createRadialGradient(bx,by,0,bx,by,20);
-    bg.addColorStop(0,'rgba(61,214,160,.5)');bg.addColorStop(1,'transparent');
-    ctx.beginPath();ctx.arc(bx,by,20,0,Math.PI*2);ctx.fillStyle=bg;ctx.fill();
-    ctx.beginPath();ctx.arc(bx,by,7,0,Math.PI*2);ctx.fillStyle='#3DD6A0';ctx.fill();
-    // tangent line
-    var slope=dL(gx)*yscale*.5/sc;
-    var tx1=bx-60,tx2=bx+60;
-    ctx.beginPath();ctx.moveTo(tx1,by+slope*60);ctx.lineTo(tx2,by-slope*60);
-    ctx.strokeStyle='rgba(242,178,83,.5)';ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);
-    // labels
-    ctx.font='11px "IBM Plex Mono",monospace';ctx.fillStyle='rgba(255,255,255,.4)';ctx.textAlign='left';
-    ctx.fillText('θ = '+gx.toFixed(3),14,24);
-    ctx.fillText('L(θ) = '+L(gx).toFixed(3),14,42);
-  }
-
-  var fP=0;
-  function drawWave(){
-    ctx.clearRect(0,0,W,H);
-    fP+=.03;
-    var my=H/2;
-    ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(0,my);ctx.lineTo(W,my);ctx.stroke();
-    var components=[{a:1,f:1,c:'#5B7FFF'},{a:.5,f:2,c:'#A78BFA'},{a:.333,f:3,c:'#3DD6A0'},{a:.25,f:4,c:'#F2B253'},{a:.2,f:5,c:'#FF6B9D'}];
-    components.forEach(function(w,idx){
-      ctx.beginPath();
-      for(var px=0;px<=W;px++){
-        var x=(px/W)*Math.PI*4;
-        var py=my-w.a*Math.sin(w.f*x-fP*w.f)*(H*.18);
-        if(px===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-      }
-      ctx.strokeStyle=w.c+'55';ctx.lineWidth=1.2;ctx.stroke();
-    });
-    // composite
-    ctx.beginPath();
-    for(var px=0;px<=W;px++){
-      var x=(px/W)*Math.PI*4;
-      var y=components.reduce(function(s,w){return s+w.a*Math.sin(w.f*x-fP*w.f);},0);
-      var py=my-y*(H*.18);
-      if(px===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-    }
-    var gl=ctx.createLinearGradient(0,0,W,0);
-    gl.addColorStop(0,'#5B7FFF');gl.addColorStop(.5,'#A78BFA');gl.addColorStop(1,'#3DD6A0');
-    ctx.strokeStyle=gl;ctx.lineWidth=2.8;ctx.stroke();
-  }
-
-  var iP=0,iN=5;
-  function drawIntegral(){
-    ctx.clearRect(0,0,W,H);
-    iP+=.025; iN=Math.floor(4+12*(.5+.5*Math.sin(iP)));
-    var lx=W*.1,rx=W*.9,my=H*.82,sh=H*.68;
-    function f(x){return Math.sin(x*Math.PI)*.8+.2;}
-    var dxi=(rx-lx)/iN;
-    for(var i=0;i<iN;i++){
-      var xv=i/iN, h=f(xv+.5/iN)*sh;
-      var rx2=lx+i*(rx-lx)/iN;
-      var gc=ctx.createLinearGradient(rx2,my-h,rx2,my);
-      gc.addColorStop(0,'rgba(91,127,255,.55)');gc.addColorStop(1,'rgba(91,127,255,.1)');
-      ctx.fillStyle=gc;ctx.fillRect(rx2,my-h,dxi-1,h);
-      ctx.strokeStyle='rgba(91,127,255,.4)';ctx.lineWidth=.8;ctx.strokeRect(rx2,my-h,dxi-1,h);
-    }
-    // exact curve
-    ctx.beginPath();
-    for(var j=0;j<=300;j++){
-      var xv=j/300, px=lx+xv*(rx-lx), py=my-f(xv)*sh;
-      if(j===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-    }
-    var gl2=ctx.createLinearGradient(lx,0,rx,0);
-    gl2.addColorStop(0,'#5B7FFF');gl2.addColorStop(1,'#A78BFA');
-    ctx.strokeStyle=gl2;ctx.lineWidth=2.5;ctx.stroke();
-    ctx.font='11px "IBM Plex Mono",monospace';ctx.fillStyle='rgba(255,255,255,.4)';ctx.textAlign='left';
-    ctx.fillText('n = '+iN,14,24);
-    var exact=2/Math.PI*.8+.2;
-    ctx.fillText('approx ≈ '+((2/Math.PI*.8+.2)*1).toFixed(4),14,42);
-  }
-
-  // backprop: chain rule unrolling
-  var bpLayers=[],bpErrors=[],bpInit=false;
-  function initBP(){
-    bpLayers=[[.8,.4,.9],[.6,.7,.3,.5],[.9,.2,.7],[.5]];
-    bpErrors=[[0,0,0],[0,0,0,0],[0,0,0],[1]];
-    bpInit=true;
-  }
-  var bpTick=0;
-  function drawBackprop(){
-    if(!bpInit)initBP();
-    ctx.clearRect(0,0,W,H);
-    bpTick++;
-    if(bpTick%90===0){bpErrors=[[0,0,0],[0,0,0,0],[0,0,0],[1]];initBP();}
-    // propagate error backwards every 15 frames
-    if(bpTick%15===0){
-      for(var li=bpLayers.length-1;li>0;li--){
-        bpErrors[li-1]=bpErrors[li-1].map(function(v,i){
-          return Math.max(0,v+bpErrors[li].reduce(function(s,e){return s+e*.15;},0));
-        });
-        bpErrors[li]=bpErrors[li].map(function(v){return v*.7;});
-      }
-    }
-    var pad=50,usableW=W-pad*2;
-    bpLayers.forEach(function(layer,li){
-      var x=pad+li*(usableW/(bpLayers.length-1));
-      layer.forEach(function(a,ni){
-        var n=layer.length, y=H/2+(ni-(n-1)/2)*48;
-        var err=bpErrors[li][ni]||0;
-        // glow (error = red, correct = green-blue)
-        var r=255*err+91*(1-err)|0, g2=127*(1-err)|0, b=255*(1-err)|0;
-        var glo=ctx.createRadialGradient(x,y,0,x,y,22);
-        glo.addColorStop(0,'rgba('+r+','+g2+','+b+','+(err*.6+.1)+')');
-        glo.addColorStop(1,'transparent');
-        ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fillStyle=glo;ctx.fill();
-        ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);
-        ctx.fillStyle='rgba('+r+','+g2+','+b+',.8)';ctx.fill();
-        // connections to next layer
-        if(li<bpLayers.length-1){
-          bpLayers[li+1].forEach(function(b2,ni2){
-            var nx=pad+(li+1)*(usableW/(bpLayers.length-1));
-            var ny=H/2+(ni2-(bpLayers[li+1].length-1)/2)*48;
-            ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);
-            var e2=bpErrors[li+1][ni2]||0;
-            ctx.strokeStyle='rgba('+r+','+g2+','+b+','+(e2*.3+.05)+')';
-            ctx.lineWidth=e2*2+.4;ctx.stroke();
-          });
-        }
-      });
-    });
-    var labels=['L1','L2','L3','Out'];
-    ctx.font='10px "IBM Plex Mono",monospace';ctx.textAlign='center';ctx.fillStyle='rgba(107,115,155,.5)';
-    bpLayers.forEach(function(l,li){var x=pad+li*(usableW/(bpLayers.length-1));ctx.fillText(labels[li],x,H-14);});
-    ctx.fillStyle='rgba(255,100,100,.6)';ctx.textAlign='left';
-    ctx.font='11px "IBM Plex Mono",monospace';
-    ctx.fillText('← error propagating backwards',14,24);
-  }
-
-  document.querySelectorAll('.calc-btn').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.calc-btn').forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active');
-      fn=b.dataset.fn; trail=[]; gx=0.85; gv=0; bpInit=false; bpTick=0;
-      document.getElementById('eq-display').innerHTML=eqs[fn];
-    });
-  });
-
-  function frame(){
-    if(fn==='grad')drawGrad();
-    else if(fn==='wave')drawWave();
-    else if(fn==='integral')drawIntegral();
-    else drawBackprop();
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
-
-// ═══════════════════════════════════════════════════
-// PROJECTS
-// ═══════════════════════════════════════════════════
-(function(){
-  var G='https://github.com/DIYA73/';
-  var projects=[
-    {n:'fleetwatch',s:'shipped',d:'Pings registered MCP servers on a schedule, checks latency and response correctness, pushes a live alert the moment one goes down, degrades or recovers.',t:['NestJS','BullMQ','PostgreSQL','Redis','Socket.IO','Next.js'],r:'fleetwatch'},
-    {n:'mcp-blackbox',s:'shipped',d:'A recording proxy for MCP servers. Keeps the full request/response of every call, permanently pins anything around a failure. 53 passing tests. Streamable HTTP transport.',t:['NestJS','BullMQ','PostgreSQL','Redis','Next.js'],r:'mcp-blackbox'},
-    {n:'contextpulse',s:'shipped',d:'Tracks agent context budget, detects loops, warns before token overflow. MCP server + live dashboard with budget bar, tool-call waterfall and run history.',t:['MCP','NestJS','BullMQ','Next.js'],r:'contextpulse-mcp'},
-    {n:'mcp-schema-watch',s:'shipped',d:'Detects breaking schema changes in MCP servers before your clients notice. NestJS + BullMQ + Postgres.',t:['NestJS','BullMQ','PostgreSQL']},
-    {n:'agentflow',s:'shipped',d:'Visual AI agent builder. Drag nodes onto a canvas, chain them, watch execution stream live, and start from a template marketplace.',t:['React Flow','NestJS','BullMQ','WebSockets','Next.js'],r:'agentflow'},
-    {n:'webhookforge',s:'shipped',d:'Capture incoming webhooks in real time, replay them to any endpoint, chart traffic. Self-hostable.',t:['NestJS','Next.js','Redis','PostgreSQL'],r:'webhookforge'},
-    {n:'skillcheck',s:'shipped',d:'TypeScript CLI that lints SKILL.md files. Ships with a GitHub Action for CI.',t:['TypeScript','GitHub Actions']},
-    {n:'swarm-trace-viewer',s:'shipped',d:'Inspects large agent-swarm runs with deterministic outlier detection and failure root-cause tracing. No LLM in the loop.',t:['TypeScript']},
-    {n:'pr-blast-radius',s:'shipped',d:'Flags PR scope creep through import-graph analysis. CLI + GitHub Action, no LLM required.',t:['TypeScript','GitHub Actions']},
-    {n:'neergz',s:'building',d:'AI fashion design platform. Butterfly AI turns sketches into sewing patterns. Building with a small team.',t:['Product','AI','Design tools'],priv:true}
-  ];
-  var list=document.getElementById('proj-list'),detail=document.getElementById('proj-detail'),btns=[];
-  projects.forEach(function(p,i){
-    var b=document.createElement('button');b.className='proj-btn';b.setAttribute('aria-pressed','false');
-    b.innerHTML='<span class="pdot'+(p.s==='building'?' wip':'')+'" ></span>'+p.n;
-    b.onclick=function(){show(i);};list.appendChild(b);btns.push(b);
-  });
-  function show(i){
-    var p=projects[i];
-    btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
-    var link=p.priv?'<span style="color:var(--mut);font-size:.85rem">Private — product at <a href="https://neergz.com" style="color:var(--ac)">neergz.com ↗</a></span>':'<a class="gh" href="'+(p.r?G+p.r:'https://github.com/DIYA73?tab=repositories')+'" target="_blank">GitHub ↗</a>';
-    detail.innerHTML='<p class="rpc">$ tools/call {"name":"'+p.n+'"}</p><h3>'+p.n+'</h3><span class="pstat'+(p.s==='building'?' wip':'')+'">● '+p.s+'</span><p>'+p.d+'</p><ul class="chips">'+p.t.map(function(x){return'<li>'+x+'</li>';}).join('')+'</ul>'+link;
-  }
-  show(0);
-})();
-
-// ═══════════════════════════════════════════════════
-// SCROLL REVEAL + COUNTERS
-// ═══════════════════════════════════════════════════
-(function(){
-  var counters=document.querySelectorAll('[data-target]');
-  var revealed=new WeakSet();
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var el=e.target;
-      if(el.dataset.target&&!revealed.has(el)){revealed.add(el);animateCounter(el,+el.dataset.target);}
-      if(el.classList.contains('reveal')){el.classList.add('in');}
-      io.unobserve(el);
-    });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal,[data-target]').forEach(function(el){io.observe(el);});
-})();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="space.js"></script>
 </body>
 </html>
