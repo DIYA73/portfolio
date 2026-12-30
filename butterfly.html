@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Butterfly, by Diya Taib Ismahil</title>
+<meta name="description" content="Butterfly turns a skirt sketch and three body sizes into a sewing pattern you can print. How it works, how I tested it, and what it can't do yet.">
+<meta property="og:title" content="Butterfly: from a sketch to a sewing pattern">
+<meta property="og:description" content="An AI assistant that reads a drawing, and code that calculates and checks every size.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fff;--soft:#a9b0bd;--line:#23262d;--block:#1b1d22;--blue:#7fa8ff;--mat:#0f514c;--mat-line:#2b716b;--pad:clamp(16px,4.2vw,72px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:#000}
+body{margin:0;color:var(--ink);background:#000;font:17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+p,ul,ol{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.m{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:0;background:var(--block);text-decoration:none}
+.btn:hover{background:#30343d}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#cfdcff}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:18px var(--pad);background:rgba(0,0,0,.95)}
+.top .me{font-size:24px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding:8px 0}
+.top .btn{min-height:44px;padding:8px 18px}
+.intro{padding:clamp(28px,3.4vw,52px) var(--pad) clamp(36px,4vw,60px)}
+h1{font-size:clamp(38px,5vw,76px);line-height:1.03;letter-spacing:-.035em;max-width:17em}
+.say{margin-top:20px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--soft);max-width:36em}
+
+.demo{margin:0 var(--pad);border:1px solid var(--line);display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);min-height:640px}
+.chat{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.log{display:flex;flex-direction:column;gap:16px;padding:24px}
+.log .you{align-self:flex-end;max-width:88%;background:var(--block);padding:10px 14px}
+.log .you img{display:block;width:150px;margin-bottom:8px}
+.log .it{color:#d5dae3}.log .it p+p{margin-top:8px}
+.next{padding:0 24px 24px}
+.next p{color:var(--soft);font-size:15px;margin-top:12px}
+.mat{--square:46px;display:flex;flex-direction:column;background-color:var(--mat);background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px);background-size:var(--square) var(--square)}
+.table{flex:1;display:grid;place-items:center;padding:36px 24px}
+.table img{display:block;width:min(100%,460px);height:auto}
+.table p{background:var(--mat);padding:14px 18px;color:#e4f1ee}
+.made{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:#000;border-top:1px solid var(--line);padding:18px 24px}
+.made h2{font-size:22px;letter-spacing:-.02em}
+.made p{color:var(--soft);font-size:15.5px}
+
+.sec{margin:0 var(--pad);border:solid var(--line);border-width:0 1px 1px;padding:clamp(44px,6vw,88px) clamp(18px,4.6vw,76px)}
+.sec h2{font-size:clamp(30px,3.6vw,50px);line-height:1.05;letter-spacing:-.03em}
+.lead{color:var(--soft);font-size:clamp(17px,1.4vw,20px);max-width:36em;margin-top:14px}
+.rows{margin-top:36px}
+.rows li{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 32px}
+.rows h3{font-size:21px;letter-spacing:-.01em}
+.rows p{color:var(--soft);max-width:42em}
+.rows a{color:#fff;text-decoration-color:#59606e}.rows a:hover{color:var(--blue)}
+.found{margin-top:32px;border:1px solid var(--line);padding:22px 24px;max-width:46em}
+.found p+p{margin-top:12px}.found .soft{color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+footer{padding:44px var(--pad) 64px;color:var(--soft)}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.chat{border-right:0;border-bottom:1px solid var(--line)}.mat{min-height:420px}.rows li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.top .wide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="me" href="index.html">Diya</a>
+<a class="btn m wide" href="index.html#work">All work</a>
+<a class="btn w m" href="index.html#contact">Contact</a>
+</header>
+<main>
+<section class="intro">
+<h1>Butterfly turns a skirt sketch into a pattern you can sew from.</h1>
+<p class="say">You send a drawing and three body sizes. You get a full-size pattern to print on A4 paper, with sewing steps. I'm building it for Neergz, a fashion design platform.</p>
+</section>
+
+<section class="demo" aria-label="Demo">
+<div class="chat">
+<div class="log" id="log" aria-live="polite"></div>
+<div class="next">
+<button class="btn w m" type="button" id="step">Send the sketch</button>
+<p id="note">A recording of a real chat, a little shortened. The pattern and the PDF are the app's own files.</p>
+</div>
+</div>
+<div class="mat" id="mat">
+<div class="table" id="table"><p>The pattern will lie here.</p></div>
+<div class="made" id="made" hidden>
+<div><h2>A-line skirt, 60 cm long</h2><p id="sizes"></p></div>
+<a class="btn m" id="pdf" href="img/butterfly-pattern.pdf">Open the A4 PDF</a>
+</div>
+</div>
+</section>
+<noscript><style>.demo{display:none}</style></noscript>
+
+<section class="sec">
+<h2>The AI reads. Code does the maths.</h2>
+<p class="lead">A language model is good with messy words and drawings, and bad at exact numbers. So each part does only what it is good at.</p>
+<ul class="rows">
+<li><h3>The AI looks and talks</h3><p>A free local model, Qwen3.5 9B, says what it sees in the drawing and answers sewing questions. It may not use a size that the person never typed.</p></li>
+<li><h3>Code calculates</h3><p>Normal TypeScript works out every piece for five kinds of skirts: straight, A-line, half circle, full circle and gathered.</p></li>
+<li><h3>Code checks again</h3><p>A second part measures the finished pieces. If one check fails, the person gets no pattern.</p></li>
+<li><h3>When it isn't sure, it asks</h3><p>"Waist 26" could be a mistake or inches. "No, 74" could be any size. Guessing would waste someone's fabric, so it asks.</p></li>
+</ul>
+</section>
+
+<section class="sec">
+<h2>How I tested it</h2>
+<ul class="rows">
+<li><h3>50 messages I had never read</h3><p>I saved the rules before the messages existed, and it got one try. It made 0 wrong patterns. With 50 messages, the real rate can still be up to 5.8%, and that was an older version. <a href="https://dev.to/diya730/my-ai-made-0-mistakes-in-50-tests-then-i-read-its-answers-ha1">Read about the test</a></p></li>
+<li><h3>A fake customer</h3><p>A test that knows which skirt it wants, and has whole chats with Butterfly to get it. 152 of its first 600 chats went wrong. Now 1,000 chats run with every test, and all of them pass. <a href="https://dev.to/diya730/i-built-a-fake-customer-it-broke-152-of-my-ais-first-600-chats-2f3m">Read what it broke</a></p></li>
+<li><h3>12 skirt drawings</h3><p>The AI read 9 of 12 correctly. Its reasons showed that it could not judge widths, so now code measures the drawing and the person confirms the style. <a href="https://dev.to/diya730/my-ai-scored-9-out-of-12-then-i-printed-the-reasons-103m">Read what I found</a></p></li>
+</ul>
+<div class="found">
+<p class="m">The worst bug</p>
+<p>"Straight skirt please, waist 28 in, hips 37 in, length: 38"</p>
+<p class="soft">Butterfly made a skirt 38 cm long. The customer wanted 38 inches, which is 97 cm. My 50 messages missed it, and the fake customer found it. Now the code remembers the unit of every size.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>What it can't do yet</h2>
+<ul class="rows">
+<li><h3>Nobody has sewn one</h3><p>The numbers pass my checks, but a pattern maker has not approved the rules, and no skirt has been made from them.</p></li>
+<li><h3>Only skirts</h3><p>For other clothes it explains the method, without exact sizes.</p></li>
+<li><h3>It is not online</h3><p>It runs on my laptop. The login check, saved chats and message limits are ready. The website around it is not.</p></li>
+</ul>
+</section>
+
+<section class="sec">
+<h2>Built with</h2>
+<p class="lead">TypeScript, NestJS, Fastify, Ollama, SQLite, Jest and GitHub Actions. I built it with help from Claude. The code is private because it belongs to Neergz, but I'm happy to walk you through it.</p>
+<div class="go"><a class="btn w m" href="mailto:diyaismahil7@gmail.com?subject=Butterfly">Write to me</a><a class="btn m" href="index.html#work">See my other work</a></div>
+</section>
+</main>
+<footer><p>Diya Taib Ismahil, Sulaymaniyah, Kurdistan. Open to remote work.</p></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// [button, what the person sends, what Butterfly answered, the pattern]
+const chat = [
+  ['Send the sketch', { img: 'img/butterfly-sketch.png', text: 'waist 70, hips 96, length 60' },
+    ['This looks like an A-line skirt: I measured your drawing, and the hem is about 1.6 times as wide as the hips. If that is right, type "yes" and I will use the sizes you gave.']],
+  ['Answer yes', { text: 'yes' },
+    ['Your pattern is ready. A stable woven fabric such as cotton or linen is a good choice. Sew a test skirt in cheap fabric first to check the fit.'],
+    { file: 'img/butterfly-a.svg', w: 86, h: 97.5, sizes: 'Waist 70 cm, hips 96 cm', pdf: true }],
+  ['Try other sizes', { text: 'waist 26, hips 36' },
+    ['These numbers look like inches: waist 26 in, hips 36 in', 'If that is right, type "yes". If not, please send your sizes in cm.']],
+  ['Answer yes', { text: 'yes' },
+    ['Your pattern is ready.'],
+    { file: 'img/butterfly-b.svg', w: 82, h: 97.5, sizes: 'Waist 66 cm, hips 91.4 cm', pdf: false }],
+];
+let at = 0, watch;
+const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+function lay(p) {
+  const img = Object.assign(el('img'), { src: p.file, width: p.w * 10, height: p.h * 10, alt: `Pattern pieces of an A-line skirt: front, back and waistband. ${p.sizes}, length 60 cm.` });
+  $('table').replaceChildren(img);
+  $('sizes').textContent = `${p.sizes}. Every square is 10 cm.`;
+  $('pdf').hidden = !p.pdf;
+  $('made').hidden = false;
+  watch?.disconnect();
+  watch = new ResizeObserver(() => $('mat').style.setProperty('--square', `${img.clientWidth / p.w * 10}px`));
+  watch.observe(img);
+}
+function start() {
+  at = 0;
+  watch?.disconnect();
+  $('mat').style.removeProperty('--square');
+  $('log').replaceChildren(el('p', 'it', 'Send a drawing of a skirt with your waist, hips and length.'));
+  $('table').replaceChildren(el('p', '', 'The pattern will lie here.'));
+  $('made').hidden = true;
+  $('step').textContent = chat[0][0];
+}
+$('step').onclick = () => {
+  if (at === chat.length) return start();
+  const [, you, it, pattern] = chat[at++];
+  if (at === 3) $('log').replaceChildren(); // keep the chat short enough to read next to the pattern
+  const mine = el('div', 'you');
+  if (you.img) mine.append(Object.assign(el('img'), { src: you.img, alt: 'A drawing of an A-line skirt with a waistband', width: 150 }));
+  mine.append(you.text);
+  $('log').append(mine, el('div', 'it', ...it.map(t => el('p', '', t))));
+  if (pattern) lay(pattern);
+  $('step').textContent = at === chat.length ? 'Play again' : chat[at][0];
+};
+start();
+}
+</script>
+</body>
+</html>

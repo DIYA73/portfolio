@@ -64,6 +64,24 @@
         c.fillRect(x - 28, y - 19, 56, 38); c.strokeRect(x - 28, y - 19, 56, 38); c.fillStyle = on ? '#fff' : '#39435a'; c.fillRect(x - 15, y - 2, 30, 4);
       });
     },
+    skirt(c, t) { // Butterfly: the real front and back of an A-line skirt, drawn on a cutting mat
+      const k = 3.75, q = t % 7, cut = [[0, -1.5], [23.7, -2.5], [26.5, 20], [31.5, 59.7], [31.5, 63.7], [0, 64], [0, -1.5]], sew = [[0, 0], [22.2, -1], [25, 20], [30, 59.7], [0, 60]];
+      c.fillStyle = '#0f514c'; c.fillRect(0, 0, 480, 300); c.strokeStyle = '#2b716b'; c.lineWidth = 1;
+      for (let x = 3; x < 480; x += 10 * k) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 300); c.stroke(); }
+      for (let y = 0; y < 300; y += 10 * k) { c.beginPath(); c.moveTo(0, y); c.lineTo(480, y); c.stroke(); }
+      const line = (pts, share) => { // draw only a share of the line, so it looks like a pen
+        const d = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])); let left = d.reduce((a, b) => a + b, 0) * Math.min(1, Math.max(0, share));
+        c.beginPath(); c.moveTo(...pts[0]); for (let i = 0; i < d.length && left > 0; i++) { const f = Math.min(1, left / d[i]); c.lineTo(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f); left -= d[i]; } c.stroke();
+      };
+      [0, 1].forEach(n => {
+        c.save(); c.translate(98 + n * 166, 32); c.scale(k, k); const deep = n ? 3 : 0;
+        c.fillStyle = '#fff'; c.beginPath(); cut.forEach(p => c.lineTo(...p)); c.fill();
+        c.lineWidth = .6; c.strokeStyle = '#111'; line(cut, q / 1.8 - n * .3);
+        c.lineWidth = .4; c.strokeStyle = '#a03060'; line(sew, q / 1.8 - 1.1 - n * .3);
+        [[6.4, 7.4, 8.4, 8.7], [13.9, 14.8, 15.7, 6.8]].forEach(a => line([[a[0], -.3], [a[1], a[3] + deep], [a[2], -.4]], q - 3.6 - n * .3));
+        c.restore();
+      });
+    },
     clear(c, t) { // a long letter on the left, the plain version on the right
       const L = [150, 132, 158, 96, 146, 120, 154, 80], k = Math.floor(t * .8) % 3, pick = [1, 4, 6][k];
       L.forEach((w, i) => { c.fillStyle = i === pick ? W : '#333c4e'; c.fillRect(36, 48 + i * 27, w, i === pick ? 9 : 7); });

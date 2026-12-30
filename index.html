@@ -86,6 +86,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card{display:block;text-decoration:none}
 .card canvas{display:block;width:100%;height:auto;background:#05070c;outline:1px solid var(--line)}
 .card:hover canvas{outline-color:#fff}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(20px,3.4vw,52px);align-items:center}
+.card.feature h3{font-size:clamp(30px,3vw,42px);margin-top:0}.card.feature .see{margin-top:20px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.card.feature{grid-template-columns:minmax(0,1fr)}}
 .card h3{font-size:25px;letter-spacing:-.02em;margin-top:20px}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px}
 .card p{margin-top:8px;color:#c9ced8}
@@ -101,8 +104,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="sec" id="work">
 <h2>Work</h2>
-<p class="lead">Six projects I would show you first.</p>
+<p class="lead">Seven projects I would show you first.</p>
 <div class="grid">
+<a class="card feature" href="butterfly.html"><canvas data-art="skirt" width="480" height="300"></canvas><div><h3>Butterfly</h3><p>Send a skirt sketch and three sizes, and get a sewing pattern you can print. The AI reads the drawing, and code calculates and checks every size.</p><p>My fake customer broke 152 of its first 600 chats. Now 1,000 chats run with every test, and all of them pass.</p><p class="m">TypeScript, NestJS, Ollama, SQLite</p><p class="see">See the demo</p></div></a>
 <a class="card" href="https://github.com/DIYA73/Fine-tune-Studio"><canvas data-art="tune" width="480" height="300"></canvas><h3>Fine-tune Studio</h3><p>Fine-tune a small language model on company data, test it, and serve it from an API. It took a 135M model from 0 to 11 correct answers on 18 reworded questions.</p><p class="m">PyTorch, FastAPI, LoRA, DPO</p></a>
 <a class="card" href="https://github.com/DIYA73/llm-from-scratch-mac"><canvas data-art="llm" width="480" height="300"></canvas><h3>LLM from scratch</h3><p>18 lessons that build GPT-2 and Qwen3, then train Qwen3 to reason. Based on Sebastian Raschka's two books, made to fit a 16 GB MacBook.</p><p class="m">PyTorch, GRPO, distillation</p></a>
 <a class="card" href="https://github.com/DIYA73/mcp-blackbox"><canvas data-art="box" width="480" height="300"></canvas><h3>MCP Blackbox</h3><p>A flight recorder for MCP servers. It records every request and keeps everything around a failure, so you can see what went wrong.</p><p class="m">NestJS, Next.js, PostgreSQL</p></a>
@@ -178,7 +182,7 @@ main h1,main h2,main h3,main p,main li{text-shadow:0 0 10px #000,0 0 3px #000}
 <section class="sec" id="experience">
 <h2>Experience</h2>
 <ul class="time">
-<li><h3>Neergz, founding team</h3><p class="m">Now</p><p>We are building AI for fashion design. I work on the plan, the market research, the pitch and the code setup.</p></li>
+<li><h3>Neergz, founding team</h3><p class="m">Now</p><p>We are building AI for fashion design. I build <a href="butterfly.html">Butterfly</a>, the AI that turns a sketch into a sewing pattern. I also worked on the plan, the market research and the pitch.</p></li>
 <li><h3>Drawsha, freelance developer</h3><p class="m">Since April 2026</p><p>Features for <a href="https://drawsha.krd">drawsha.krd</a>, a donation platform in Kurdistan. I added Google sign-in, cloud storage, profile editing and sharing, and fixed volunteer forms that were not being saved.</p></li>
 <li><h3>Freelance engineer and designer</h3><p class="m">Since May 2024</p><p>Brand identities and responsive websites for clients, plus the open source projects on this page.</p></li>
 <li><h3>Diploma in Computer Science</h3><p class="m">2020 to 2024</p><p>Zanist Non-Governmental Institute, Sulaymaniyah.</p></li>
